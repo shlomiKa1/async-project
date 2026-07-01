@@ -9,3 +9,12 @@ function mission1(filename) {
   });
 }
 mission1("input.txt");
+
+// Mission 2
+function mission2(filename, data) {
+  fs.writeFile(filename, data, (err) => {
+    if (err) return console.err(`Error to write at file ${filname}:`, err);
+    console.log(`File ${filename} wrote successfully`);
+  });
+}
+mission2("output.txt", "נכתב בהצלחה על ידי Node.js!");
