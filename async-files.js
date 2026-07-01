@@ -49,9 +49,20 @@ function mission4(filename) {
     .catch((err) => console.error(`Error: ${err}`));
 }
 
+// Mission 5
+function mission5(inputFile, outputFile) {
+    fsPromises.readFile(inputFile, "utf-8")
+    .then((data) => {
+        return fsPromises.writeFile(outputFile, data.toUpperCase(), "utf-8");
+    })
+    .then(() => console.log("All finish successfully"))
+    .catch((err) => console.error(`Error: ${err}`))
+}
+
 // Activation functions:
 // mission1("input.txt");
 // mission2("output.txt", "נכתב בהצלחה על ידי Node.js!");
 // mission3();
 
-mission4("input.txt")
+// mission4("input.txt");
+mission5("input.txt", "output-upper.txt");
