@@ -1,5 +1,5 @@
-const fs = require('fs');
-const fsPromises = require('fs').promises;
+const fs = require("fs");
+const fsPromises = require("fs").promises;
 
 // Mission 1
 function mission1(filename) {
@@ -27,7 +27,8 @@ function mission3() {
     if (err)
       return console.error(
         `Error: Failed to reading file '${inputFile}': `,
-        err);
+        err,
+      );
 
     const dataUpper = data.toUpperCase();
 
@@ -35,7 +36,8 @@ function mission3() {
       if (err)
         return console.error(
           `Error: Failed write to file '${outputFile}': `,
-          err);
+          err,
+        );
 
       console.log("All finish successfully");
     });
@@ -44,25 +46,42 @@ function mission3() {
 
 // Mission 4
 function mission4(filename) {
-    fsPromises.readFile(filename, 'utf-8')
+  fsPromises
+    .readFile(filename, "utf-8")
     .then((data) => console.log(`I read with Promise: ${data}`))
     .catch((err) => console.error(`Error: ${err}`));
 }
 
 // Mission 5
 function mission5(inputFile, outputFile) {
-    fsPromises.readFile(inputFile, "utf-8")
+  fsPromises
+    .readFile(inputFile, "utf-8")
     .then((data) => {
-        return fsPromises.writeFile(outputFile, data.toUpperCase(), "utf-8");
+      return fsPromises.writeFile(outputFile, data.toUpperCase(), "utf-8");
     })
     .then(() => console.log("All finish successfully"))
-    .catch((err) => console.error(`Error: ${err}`))
+    .catch((err) => console.error(`Error: ${err}`));
 }
 
-// Activation functions:
+// Bonus
+function readPromiseAll(inputfile, outputFile) {
+  Promise.all([
+    fsPromises.readFile(inputfile, "utf-8"),
+    fsPromises.readFile(outputFile, "utf-8"),
+  ])
+    .then((results) => {
+      results.forEach((data) => {
+        console.log(`Length of file '${inputfile}': ${data.length}`);
+      });
+      return;
+    })
+    .catch((err) => console.error(`Error: ${err}`));
+}
+
+/* Activation functions: */
 // mission1("input.txt");
 // mission2("output.txt", "נכתב בהצלחה על ידי Node.js!");
 // mission3();
-
 // mission4("input.txt");
-mission5("input.txt", "output-upper.txt");
+// mission5("input.txt", "output-upper.txt");
+readPromiseAll("input.txt", "output.txt");
