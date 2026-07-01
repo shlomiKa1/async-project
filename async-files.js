@@ -1,4 +1,5 @@
-const fs = require("fs");
+const fs = require('fs');
+const fsPromises = require('fs').promises;
 
 // Mission 1
 function mission1(filename) {
@@ -8,7 +9,6 @@ function mission1(filename) {
     console.log(`Detail at file '${filename}':\n`, data);
   });
 }
-mission1("input.txt");
 
 // Mission 2
 function mission2(filename, data) {
@@ -17,7 +17,6 @@ function mission2(filename, data) {
     console.log(`File ${filename} wrote successfully`);
   });
 }
-mission2("output.txt", "נכתב בהצלחה על ידי Node.js!");
 
 // Mission 3
 function mission3() {
@@ -42,4 +41,17 @@ function mission3() {
     });
   });
 }
-mission3();
+
+// Mission 4
+function mission4(filename) {
+    fsPromises.readFile(filename, 'utf-8')
+    .then((data) => console.log(`I read with Promise: ${data}`))
+    .catch((err) => console.error(`Error: ${err}`));
+}
+
+// Activation functions:
+// mission1("input.txt");
+// mission2("output.txt", "נכתב בהצלחה על ידי Node.js!");
+// mission3();
+
+mission4("input.txt")
