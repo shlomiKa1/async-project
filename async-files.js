@@ -45,11 +45,13 @@ function mission3() {
 }
 
 // Mission 4
-function mission4(filename) {
-  fsPromises
-    .readFile(filename, "utf-8")
-    .then((data) => console.log(`I read with Promise: ${data}`))
-    .catch((err) => console.error(`Error: ${err}`));
+async function mission4(filename) {
+  try {
+    const data = await fsPromises.readFile(filename, "utf-8");
+    console.log(`I read with Promise: ${data}`);
+  } catch (err) {
+    console.error(`Error: ${err}`);
+  }
 }
 
 // Mission 5
@@ -62,6 +64,15 @@ function mission5(inputFile, outputFile) {
     .then(() => console.log("All finish successfully"))
     .catch((err) => console.error(`Error: ${err}`));
 }
+// function mission5(inputFile, outputFile) {
+//     try {
+//         const dataRead = await fsPromises.readFile(inputFile, "utf-8");
+//         const data = await fsPromises.writeFile(outputFile, dataRead.toUpperCase(), "utf-8");
+//         console.log("All finish successfully");
+//     } catch (err) {
+//         console.error(`Error: ${err}`);
+//     }
+// }
 
 // Bonus
 function readPromiseAll(inputfile, outputFile) {
@@ -84,4 +95,11 @@ function readPromiseAll(inputfile, outputFile) {
 // mission3();
 // mission4("input.txt");
 // mission5("input.txt", "output-upper.txt");
-readPromiseAll("input.txt", "output.txt");
+// readPromiseAll("input.txt", "output.txt");
+
+/**
+ * 1. fs.readFile מקבל callback, Promise לא מקבל הוא אבל משתמשים ב- then/catch.
+ * 2. כי יש פה חוסר ביכולת להשטח ב callback, כלומר אם נרצה להוסיף אז נצטרך לעשות קינון נוסף כי CALLBACK לא מחזירה ערך.
+ * 3. then/catch קל לדבג את המתודה, יותר קריא וגם אפשרי לתפוס דברים.
+ * 4. ה then לא יהיה תקוע, כלומר הוא ישאר באותו then שהוא היה.
+ */
